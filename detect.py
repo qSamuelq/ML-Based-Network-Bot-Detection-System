@@ -28,7 +28,11 @@ def main():
 
     model = joblib.load(model_path)
 
-    df = pd.read_csv(args.input)
+    input_path = Path(args.input)
+    if not input_path.exists():
+        raise SystemExit(f"[!] {input_path} not found.")
+
+    df = pd.read_csv(input_path)
     X = select_features(df)
 
     probs = model.predict_proba(X)[:, 1]
