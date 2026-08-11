@@ -24,7 +24,9 @@ def main():
 
     model_path = Path(args.model)
     if not model_path.exists():
+
         raise SystemExit(f"[!] {model_path} not found. Run 'python train.py' first to create it.")
+
 
     model = joblib.load(model_path)
 
@@ -41,6 +43,7 @@ def main():
     results["flagged_as_bot"] = probs >= args.threshold
 
     flagged = results[results["flagged_as_bot"]].sort_values("bot_probability", ascending=False)
+
 
     print(f"[+] Scored {len(results)} sessions - {len(flagged)} flagged as likely bots (threshold={args.threshold})")
     if len(flagged):
