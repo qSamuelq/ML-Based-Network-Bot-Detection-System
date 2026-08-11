@@ -9,6 +9,7 @@ import argparse
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 
 from features import select_features
@@ -34,7 +35,10 @@ def main():
     if not input_path.exists():
         raise SystemExit(f"[!] {input_path} not found.")
 
-    df = pd.read_csv(input_path)
+    try:
+        df = pd.read_csv(input_path)
+    except pd.errors.EmptyDataError:
+        raise SystemExit(f"[!] {input_path} is empty or not a valid CSV.")
     X = select_features(df)
 
     probs = model.predict_proba(X)[:, 1]
