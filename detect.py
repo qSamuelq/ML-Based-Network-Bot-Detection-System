@@ -41,7 +41,12 @@ def main():
         raise SystemExit(f"[!] {input_path} is empty or not a valid CSV.")
     X = select_features(df)
 
-    probs = model.predict_proba(X)[:, 1]
+
+    if len(X) == 0:
+        probs = np.array([])
+    else:
+        probs = model.predict_proba(X)[:, 1]
+
     results = df.copy()
     results["bot_probability"] = probs
     results["flagged_as_bot"] = probs >= args.threshold
